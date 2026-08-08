@@ -28,7 +28,9 @@ def get_sessions(track=None, day=None, speaker=None):
 
 
 def filter_by_track(sessions, track):
-    return [s for s in sessions if s["track"] == track]
+    if not track:
+        return sessions
+    return [s for s in sessions if s["track"].strip().lower() == track.strip().lower()]
 
 
 def filter_by_day(sessions, day):
